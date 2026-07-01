@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CV ADNIQUE - Company Profile</title>
+    <style>
+        /* CSS Reset & Variables */
+        :root {
+            --primary-color: #0f4c81;
+            --secondary-color: #f3f4f6;
+            --text-color: #333333;
+            --light-text: #ffffff;
+            --accent-color: #e63946;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--secondary-color);
+        }
+
+        /* Navigation */
+        nav {
+            background-color: #ffffff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-decoration: none;
+            letter-spacing: 2px;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(15, 76, 129, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?ixlib=rb-1.2.1&auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: var(--light-text);
+            padding: 0 20px;
+            margin-top: 60px; /* Offset for fixed nav */
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin-bottom: 2rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background-color: var(--accent-color);
+            color: var(--light-text);
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+
+        .btn:hover {
+            background-color: #c02b36;
+        }
+
+        /* Sections General */
+        .section-padding {
+            padding: 80px 5%;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background-color: var(--accent-color);
+            margin: 10px auto 0;
+        }
+
+        /* About Section */
+        .about-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+            background-color: #ffffff;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .about-image {
+            width: 100%;
+            border-radius: 10px;
+            object-fit: cover;
+            height: 400px;
+        }
+
+        .about-text h3 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: var(--primary-color);
+        }
+
+        .about-text p {
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+
+        /* Services Section */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .service-card img {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 50%;
+            margin-bottom: 20px;
+            border: 3px solid var(--primary-color);
+        }
+
+        .service-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            background-color: var(--primary-color);
+            color: var(--light-text);
+            text-align: center;
+        }
+
+        .contact-section .section-title {
+            color: var(--light-text);
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 50px;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+
+        .contact-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .contact-item strong {
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+            color: var(--accent-color);
+        }
+
+        /* Footer */
+        footer {
+            background-color: #1a1a1a;
+            color: #ffffff;
+            text-align: center;
+            padding: 20px 0;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none; /* In a real scenario, implement a hamburger menu here */
+            }
+            .about-container {
+                grid-template-columns: 1fr;
+            }
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <a href="#" class="logo">CV ADNIQUE</a>
+        <ul class="nav-links">
+            <li><a href="#beranda">Beranda</a></li>
+            <li><a href="#tentang">Tentang Kami</a></li>
+            <li><a href="#layanan">Layanan</a></li>
+            <li><a href="#kontak">Kontak</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero" id="beranda">
+        <h1>Sinergi Menuju Kesuksesan</h1>
+        <p>CV ADNIQUE adalah mitra terpercaya Anda dalam memberikan solusi bisnis, layanan berkualitas, dan inovasi yang berkelanjutan.</p>
+        <a href="#kontak" class="btn">Hubungi Kami Sekarang</a>
+    </header>
+
+    <!-- About Section -->
+    <section class="section-padding" id="tentang">
+        <h2 class="section-title">Tentang Perusahaan</h2>
+        <div class="about-container">
+            <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Tim CV Adnique" class="about-image">
+            <div class="about-text">
+                <h3>Visi & Misi Kami</h3>
+                <p><strong>CV ADNIQUE</strong> didirikan dengan semangat untuk memberikan layanan unggulan yang tepat sasaran bagi setiap klien kami. Kami memahami bahwa setiap bisnis memiliki keunikan dan tantangannya masing-masing.</p>
+                <p>Dengan dedikasi tinggi, tim profesional kami berkomitmen untuk menghadirkan kualitas terbaik, efisiensi waktu, dan efektivitas biaya. Kami mengedepankan integritas dan kolaborasi jangka panjang.</p>
+                <p>Kepercayaan Anda adalah prioritas utama kami dalam membangun fondasi bisnis yang kuat dan adaptif terhadap perkembangan zaman.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="section-padding" id="layanan">
+        <h2 class="section-title">Layanan Utama</h2>
+        <div class="services-grid">
+            <!-- Service 1 -->
+            <div class="service-card">
+                <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?ixlib=rb-1.2.1&auto=format&fit=crop&w=200&q=80" alt="Layanan Konsultasi">
+                <h3>Konsultasi Bisnis</h3>
+                <p>Memberikan pandangan strategis dan analisis mendalam untuk mengoptimalkan operasional perusahaan Anda secara menyeluruh.</p>
+            </div>
+            <!-- Service 2 -->
+            <div class="service-card">
+                <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?ixlib=rb-1.2.1&auto=format&fit=crop&w=200&q=80" alt="Perdagangan Umum">
+                <h3>Pengadaan Barang</h3>
+                <p>Solusi suplai barang berkualitas dengan rantai pasok yang terpercaya, tepat waktu, dan harga yang kompetitif.</p>
+            </div>
+            <!-- Service 3 -->
+            <div class="service-card">
+                <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?ixlib=rb-1.2.1&auto=format&fit=crop&w=200&q=80" alt="Manajemen Proyek">
+                <h3>Manajemen Proyek</h3>
+                <p>Pendampingan dan eksekusi proyek dari hulu ke hilir untuk memastikan standar mutu selalu terjaga.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section-padding contact-section" id="kontak">
+        <h2 class="section-title">Hubungi Kami</h2>
+        <p>Mari diskusikan bagaimana CV ADNIQUE dapat membantu mengembangkan bisnis Anda.</p>
+        <div class="contact-info">
+            <div class="contact-item">
+                <strong>Alamat</strong>
+                <span>Jl. Jend. Sudirman No. 123, Jakarta Pusat</span>
+            </div>
+            <div class="contact-item">
+                <strong>Telepon</strong>
+                <span>(021) 1234-5678</span>
+            </div>
+            <div class="contact-item">
+                <strong>Email</strong>
+                <span>info@adnique.co.id</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 CV ADNIQUE. Hak Cipta Dilindungi Undang-Undang.</p>
+    </footer>
+
+</body>
+</html>
